@@ -1,0 +1,31 @@
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment & Secrets (NEVER commit .env files or keys)
+.env
+.env.*
+*.env
+!.env.example
+!frontend/.env.example
+*.pem
+*.p12
+*.jks
+*.key
+
+# Backend
+backend/target/
+backend/uploads/
+uploads/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# IntelliJ
+.idea/workspace.xml
+.idea/shelf/
+.idea/dataSources*
+.idea/httpRequests/
+out/
