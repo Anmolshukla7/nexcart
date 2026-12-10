@@ -1,13 +1,12 @@
-# Stage 1: Build Spring Boot JAR
-FROM eclipse-temurin:17-jdk-jammy AS builder
+# Stage 1: Build Spring Boot JAR using official Maven + JDK 17 image
+FROM maven:3.9.9-eclipse-temurin-17 AS builder
 WORKDIR /app
 
-COPY mvnw mvnw.cmd pom.xml ./
-COPY .mvn .mvn
-RUN chmod +x mvnw && ./mvnw dependency:go-offline -B
+COPY pom.xml ./
+RUN mvn dependency:go-offline -B
 
 COPY src src
-RUN ./mvnw package -DskipTests -B
+RUN mvn package -DskipTests -B
 
 # Stage 2: Minimal JRE runtime
 FROM eclipse-temurin:17-jre-jammy
